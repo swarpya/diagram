@@ -1,0 +1,137 @@
+# ML Animation Template Guide
+
+This template explains how to generate animation code for the ML Visualization Platform.
+
+## Basic Structure
+
+```json
+{
+  "steps": [
+    {
+      "type": "highlight-node",
+      "target": "node_id",
+      "duration": 1000,
+      "description": "Step description"
+    }
+  ]
+}
+```
+
+## Network Types
+
+1. Neural Network
+2. Decision Tree
+3. K-Means Clustering
+4. Linear Regression
+
+## Animation Step Types
+
+1. highlight-node
+   - Highlights a specific node
+   - Required fields:
+     - target: node ID
+     - duration: milliseconds
+     - description: text explanation
+
+2. highlight-connection
+   - Highlights connection between nodes
+   - Required fields:
+     - target: "fromNode-toNode"
+     - duration: milliseconds
+     - description: text explanation
+
+3. update-value
+   - Updates node value (e.g., weights, biases)
+   - Required fields:
+     - target: node ID
+     - value: new value
+     - duration: milliseconds
+     - description: text explanation
+
+## Examples
+
+### 1. K-Means Clustering
+
+```json
+{
+  "steps": [
+    {
+      "type": "highlight-node",
+      "target": "c1",
+      "duration": 1000,
+      "description": "Initialize centroid C₁"
+    },
+    {
+      "type": "highlight-node",
+      "target": "p1",
+      "duration": 800,
+      "description": "Select data point P₁"
+    },
+    {
+      "type": "highlight-connection",
+      "target": "p1-c1",
+      "duration": 1000,
+      "description": "Assign P₁ to nearest centroid"
+    }
+  ]
+}
+```
+
+### 2. Linear Regression
+
+```json
+{
+  "steps": [
+    {
+      "type": "highlight-node",
+      "target": "x",
+      "duration": 800,
+      "description": "Input feature X"
+    },
+    {
+      "type": "update-value",
+      "target": "w",
+      "value": 0.5,
+      "duration": 1000,
+      "description": "Update weight to 0.5"
+    }
+  ]
+}
+```
+
+## API Usage
+
+Send POST request to http://localhost:3000/api/animation with animation code in request body:
+
+```bash
+curl -X POST http://localhost:3000/api/animation \
+  -H "Content-Type: application/json" \
+  -d '{"steps":[...]}'
+```
+
+## Node Types and Their Properties
+
+1. Neural Network:
+   - input: Input layer nodes
+   - hidden: Hidden layer nodes
+   - output: Output layer nodes
+
+2. Decision Tree:
+   - decision: Decision nodes with conditions
+   - leaf: Leaf nodes with predictions
+
+3. K-Means:
+   - cluster: Centroid nodes
+   - feature: Data points
+
+4. Linear Regression:
+   - feature: Data points
+   - parameter: Model parameters (weights, bias)
+
+## Best Practices
+
+1. Keep descriptions clear and concise
+2. Use appropriate durations (800-1500ms recommended)
+3. Follow logical sequence in animation steps
+4. Include meaningful descriptions for each step
+5. Validate node IDs match the network structure
